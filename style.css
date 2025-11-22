@@ -1,0 +1,111 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f0f0f0;
+    margin: 0;
+    overflow: hidden;
+}
+
+.bouquet-container {
+    position: relative;
+    width: 300px;
+    height: 400px;
+}
+
+/* Tallo */
+.stem {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 200px;
+    background-color: #556B2F;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+/* Hojas */
+.leaf {
+    position: absolute;
+    background-color: #556B2F;
+    width: 60px;
+    height: 30px;
+    border-radius: 50% 0;
+    z-index: 2;
+    transform-origin: 0 50%;
+}
+
+.leaf1 {
+    top: 250px;
+    left: 100px;
+    transform: rotate(45deg);
+}
+
+.leaf2 {
+    top: 280px;
+    left: 170px;
+    transform: rotate(-30deg);
+}
+
+.leaf3 {
+    top: 230px;
+    left: 150px;
+    transform: rotate(60deg);
+}
+
+/* Contenedor de las flores */
+.flower-container {
+    position: absolute;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Flor individual */
+.flower {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: transform 0.3s ease;
+}
+
+.flower1 { transform: translate(-80px, -40px); }
+.flower2 { transform: translate(40px, -60px); }
+.flower3 { transform: translate(0, 0); }
+.flower4 { transform: translate(-60px, 30px); }
+.flower5 { transform: translate(60px, 20px); }
+
+.petal {
+    position: absolute;
+    width: 30px;
+    height: 15px;
+    background-color: #FFD700; /* Amarillo */
+    border-radius: 50% 50% 0 0;
+    left: 50%;
+    top: 50%;
+    transform-origin: bottom center;
+}
+
+.petal1 { transform: translate(-50%, -50%) rotate(0deg); }
+.petal2 { transform: translate(-50%, -50%) rotate(72deg); }
+.petal3 { transform: translate(-50%, -50%) rotate(144deg); }
+.petal4 { transform: translate(-50%, -50%) rotate(216deg); }
+.petal5 { transform: translate(-50%, -50%) rotate(288deg); }
+
+.center {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #FFB347; /* Naranja-amarillo */
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-fondo: linear-gradient(45deg, #8f8c8c 0%, #ea17d5 100%);
+            --color-botones: #e71fda;
+            --color-texto: #000000;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--color-fondo);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        .contenedor {
+            padding: 2rem;
+            border-radius: 15px;
+            background: rgba(248, 243, 243, 0.95);
+            box-shadow: 0 8px 32px rgba(56, 55, 55, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .contenedor p:first-child {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.8rem;
+            margin: 0 0 1rem 0;
+            color: #ff69b4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #mensaje {
+            font-size: 1.4rem;
+            color: var(--color-texto);
+            margin: 1.5rem 0;
+            min-height: 24px;
+            line-height: 1.6;
+            letter-spacing: 0.5px;
+        }
+
+        .botones-container {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        #btnSi {
+            background-color: var(--color-botones);
+            color: white;
+            box-shadow: 0 4px 15px rgba(21, 255, 17, 0.649);
+        }
+
+        #btnNo {
+            position: absolute;
+            background-color: #e0e0e0;
+            color: var(--color-texto);
+            transition: all 0.1s ease;
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(171, 5, 227, 0.881);
+        }
+
+        #imagen {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10%;
+            margin: 20px 0;
+            box-shadow: 0 8px 25px rgba(243, 7, 255, 0.1);
+        }
+
+        .mensaje-final {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background:#f0eaea;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 50px rgba(179, 30, 205, 0.266);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <p> ¡Feliz Cumpleaños! 🎉</p>
+        <img id="imagen" src="pastel.jpg" alt="Pastel de cumpleaños">
+        <p id="mensaje">¿Crees que hoy será un gran día?</p>
+        <div class="botones-container">
+            <button id="btnSi">Sí</button>
+            <button id="btnNo">No</button>
+        </div>
+    </div>
+
+    <div class="mensaje-final">
+        <h2>Te demoraste en admitrlo... 🎁</h2>
+        <p>Espero que disfrutes de este día!Se que no es mucho ,me hubiera gustado poder darte algo fisico pero esta web tiene en ella todos mis mejores deseos para ti.Nunca olvides lo grandiosa que puedes llegar a ser no dejes que nadie ponga en duda eso.Que tengas un Feliz Cumpleaños Milly !</p>
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const mensaje = document.getElementById('mensaje');
+        const mensajeFinal = document.querySelector('.mensaje-final');
+        let intentos = 0;
+        let movimientoBase = 100;
+
+        btnNo.addEventListener('click', function(e) {
+            e.preventDefault();
+            intentos++;
+            mensaje.textContent = 'Error ' + '!'.repeat(intentos);
+            
+            
+            movimientoBase = Math.max(20, movimientoBase * 0.7);
+            const offsetX = (Math.random() - 0.5) * movimientoBase;
+            const offsetY = (Math.random() - 0.5) * movimientoBase;
+            
+            btnNo.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+            
+    
+            const rectNo = btnNo.getBoundingClientRect();
+            const rectSi = btnSi.getBoundingClientRect();
+            const distancia = Math.hypot(
+                rectNo.left - rectSi.left,
+                rectNo.top - rectSi.top
+            );
+
+            if (distancia < 50) {
+                mensajeFinal.style.display = 'block';
+                btnNo.style.display = 'none';
+            }
+        });
+
+        btnSi.addEventListener('click', () => {
+            mensajeFinal.style.display = 'block';
+            btnNo.style.display = 'none';
+            btnSi.style.display = 'none';
+            mensaje.textContent = '¡Qué cumplas muchos años más,disfruta mucho de este dia.Te devo un regalo de vrd cuando te vea devuelta,entra la ESPEEEEE! 🎂';
+        });
+    </script>
+</body>
+</html>
